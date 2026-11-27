@@ -3,45 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZEROX PANEL CONTROL CENTER - VIP DASHBOARD</title>
+  <title>ZEROX PANEL - VIP Control Center</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Orbitron & Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 10% 10%, #0d1527 0%, #07090e 55%, #040508 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 10%, #0d0f17 0%, #07080b 60%, #030406 100%);
       color: #f1f5f9;
       overflow-x: hidden;
       min-height: 100vh;
     }
-    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-orbitron { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.02em; }
     
-    /* Cyber Card & Modern Glassmorphism */
+    /* Luxury Obsidian Glassmorphism */
     .cyber-card {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 23, 0.88) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(56, 189, 248, 0.1);
+      background: linear-gradient(135deg, rgba(16, 20, 30, 0.75) 0%, rgba(9, 12, 19, 0.92) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       position: relative;
     }
     .cyber-card::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 10%;
-      right: 10%;
+      left: 15%;
+      right: 15%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.5), transparent);
     }
     .cyber-card:hover {
-      border-color: rgba(56, 189, 248, 0.32);
-      box-shadow: 0 12px 40px -5px rgba(6, 182, 212, 0.12), 0 0 1px 1px rgba(56, 189, 248, 0.2);
+      border-color: rgba(229, 9, 20, 0.4);
+      box-shadow: 0 16px 45px -5px rgba(229, 9, 20, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Modern Action Button Effects */
+    /* Luxury Action Button Effects */
     .btn-action-glow {
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -53,42 +54,42 @@
     }
 
     /* Glow utilities */
-    .glow-cyan-btn {
-      box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+    .glow-cyan-btn, .glow-luxury-btn {
+      box-shadow: 0 0 25px rgba(229, 9, 20, 0.4);
       transition: all 0.25s ease;
     }
-    .glow-cyan-btn:hover {
-      box-shadow: 0 0 40px rgba(6, 182, 212, 0.7);
+    .glow-cyan-btn:hover, .glow-luxury-btn:hover {
+      box-shadow: 0 0 40px rgba(255, 23, 68, 0.6);
       transform: translateY(-1.5px);
     }
 
     .nav-btn-active {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.18) 0%, rgba(59, 130, 246, 0.05) 100%);
-      border-left: 3px solid #06b6d4;
-      color: #38bdf8;
-      box-shadow: inset 4px 0 12px -2px rgba(6, 182, 212, 0.3);
+      background: linear-gradient(90deg, rgba(229, 9, 20, 0.2) 0%, rgba(229, 9, 20, 0.05) 100%);
+      border-left: 3px solid #8b5cf6;
+      color: #c4b5fd;
+      box-shadow: inset 4px 0 12px -2px rgba(139, 92, 246, 0.25);
     }
 
-    /* Table Row Cyber Transition */
+    /* Table Row Transition */
     .table-cyber-row {
       transition: all 0.18s ease;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .table-cyber-row:hover {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.08) 0%, rgba(30, 41, 59, 0.35) 50%, rgba(6, 182, 212, 0.04) 100%);
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.08) 0%, rgba(30, 41, 59, 0.35) 50%, rgba(229, 9, 20, 0.05) 100%);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #07090e; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 6px; }
-    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    ::-webkit-scrollbar-track { background: #07080b; }
+    ::-webkit-scrollbar-thumb { background: #1f2533; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-[#07090e] text-slate-200">
 
   <!-- Ambient Glow Effects -->
-  <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-rose-600/5 rounded-full blur-[160px] pointer-events-none"></div>
 
   <!-- ========================================================================= -->
   <!-- SIDEBAR NAVIGATION -->
@@ -99,14 +100,14 @@
       <!-- Brand Logo / Header -->
       <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 to-red-700 flex items-center justify-center text-slate-950 font-black font-orbitron text-base shadow-[0_0_15px_rgba(0,242,254,0.4)]">
-            J
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 via-red-500 to-rose-600 flex items-center justify-center text-white font-black text-sm shadow-[0_0_20px_rgba(229,9,20,0.5)]">
+            Z
           </div>
           <div>
-            <h1 class="font-orbitron font-extrabold text-sm tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
-              ZEROX PANEL VIP
+            <h1 class="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
+              <span>ZEROX PANEL</span>
             </h1>
-            <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">Admin Nexus 2.0</p>
+            <p class="text-[10px] text-slate-400 font-mono tracking-wider uppercase">VIP Command Nexus</p>
           </div>
         </div>
         <span id="sidebar-role-badge" class="text-[9px] font-bold px-2 py-0.5 rounded font-mono border">
@@ -161,7 +162,7 @@
     <div class="p-4 border-t border-slate-800/80 bg-gradient-to-b from-slate-950/40 to-slate-950/80">
       <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/60 shadow-inner mb-3">
         <div class="flex items-center gap-2.5 overflow-hidden">
-          <div class="w-8 h-8 rounded-lg bg-cyan-950/80 border border-red-500/40 flex items-center justify-center text-xs shadow-[0_0_10px_rgba(229,9,20,0.2)] shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-red-950/80 border border-red-500/40 flex items-center justify-center text-xs shadow-[0_0_10px_rgba(139,92,246,0.2)] shrink-0">
             <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
           </div>
           <div class="truncate">
@@ -203,315 +204,512 @@
     </header>
 
     <!-- ========================================================================= -->
-    <!-- MAIN WORKSPACE VIEWS CONTAINER -->
+    <!-- LUXURY HERO STATUS STRIP -->
     <!-- ========================================================================= -->
+    <div class="px-4 sm:px-8 pt-6">
+      <div class="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-r from-slate-900/90 via-[#0d1017]/95 to-slate-900/90 p-5 sm:p-7 shadow-[0_15px_40px_rgba(0,0,0,0.65)]">
+        <div class="absolute -top-12 -right-12 w-48 h-48 bg-violet-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+              <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-red-300 bg-red-950/70 px-2.5 py-0.5 rounded-full border border-red-500/30">VIP ULTRA CLUSTER • GATEWAY ONLINE</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+              <span>ZEROX PANEL</span>
+              <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-white/10 text-slate-300 border border-white/10">v2.0 MASTER</span>
+            </h1>
+            <p class="text-xs text-slate-400 font-mono tracking-wide mt-1">Autonomous License Engine • Realtime HWID Integrity • Edge Cloud Defense</p>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="px-4 py-2 rounded-xl bg-black/40 border border-white/10 flex items-center gap-3 font-mono text-xs">
+              <span class="text-slate-400">STATUS:</span>
+              <span class="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> SECURE
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Workspace Views -->
     <div class="p-4 sm:p-8 space-y-6">
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 1: DASHBOARD OVERVIEW -->
-      <!-- ======================================================================= -->
-      <div id="view-overview" class="space-y-6">
+      <!-- =================================================================== -->
+      <!-- VIEW 1: OVERVIEW -->
+      <!-- =================================================================== -->
+      <section id="view-overview" class="space-y-6">
         
-        <!-- Live Metrics Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <!-- Total Keys Card -->
-          <div class="p-5 bg-slate-900/80 border border-red-500/30 rounded-2xl cyber-card relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Total Active Keys</span>
-              <div class="w-8 h-8 rounded-xl bg-red-950/60 border border-red-500/40 flex items-center justify-center text-red-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-              </div>
+        <!-- Quick Stats Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="cyber-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Total Active Keys</span>
+              <span class="text-red-400 text-lg"><svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg></span>
             </div>
-            <div class="flex items-baseline gap-2">
-              <span id="stat-total-keys" class="text-3xl font-orbitron font-bold text-red-400">0</span>
-              <span class="text-[11px] text-slate-500 font-mono">Issued</span>
-            </div>
+            <p id="stat-total-keys" class="font-orbitron text-2xl sm:text-3xl font-black text-red-400">0</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-mono">Active Client Licenses</p>
           </div>
 
-          <!-- Connected Devices Card -->
-          <div class="p-5 bg-slate-900/80 border border-emerald-500/30 rounded-2xl cyber-card relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Bound Devices</span>
-              <div class="w-8 h-8 rounded-xl bg-emerald-950/60 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-              </div>
+          <div class="cyber-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Total Connected Devices</span>
+              <span class="text-purple-400 text-lg"><svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg></span>
             </div>
-            <div class="flex items-baseline gap-2">
-              <span id="stat-bound-devices" class="text-3xl font-orbitron font-bold text-emerald-400">0</span>
-              <span class="text-[11px] text-slate-500 font-mono">Active</span>
-            </div>
+            <p id="stat-bound-devices" class="font-orbitron text-2xl sm:text-3xl font-black text-purple-400">0</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-mono">Live Devices Online</p>
           </div>
 
-          <!-- Resellers Network Card -->
-          <div class="p-5 bg-slate-900/80 border border-purple-500/30 rounded-2xl cyber-card relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Reseller Network</span>
-              <div class="w-8 h-8 rounded-xl bg-purple-950/60 border border-purple-500/40 flex items-center justify-center text-purple-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-              </div>
+          <div class="cyber-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Registered Resellers</span>
+              <span class="text-yellow-400 text-lg"><svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></span>
             </div>
-            <div class="flex items-baseline gap-2">
-              <span id="stat-total-resellers" class="text-3xl font-orbitron font-bold text-purple-400">0</span>
-              <span class="text-[11px] text-slate-500 font-mono">Vendors</span>
+            <p id="stat-total-resellers" class="font-orbitron text-2xl sm:text-3xl font-black text-yellow-400">0</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-mono">Authorized Key Distributors</p>
+          </div>
+
+          <div class="cyber-card p-5 rounded-2xl">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Cloudflare Gateway</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
             </div>
+            <p class="font-orbitron text-xl sm:text-2xl font-black text-emerald-400 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              ONLINE
+            </p>
+            <p class="text-[11px] text-slate-500 mt-1 font-mono truncate" id="stat-worker-domain">zerox-auth.workers.dev</p>
           </div>
         </div>
 
-        <!-- In-App Announcement Broadcast Display -->
-        <div class="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-              In-App Global Broadcast (MOTD)
-            </span>
-            <span class="text-[10px] font-mono text-slate-500">Live Client Sync</span>
+        <!-- Quick Jump Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="cyber-card p-6 rounded-2xl">
+            <h3 class="font-orbitron font-bold text-sm text-red-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> Quick Key Generator</span>
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">Quickly generate 1 random key with predefined durations.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <button onclick="quickGenerate('2 Hours')" class="btn-action-glow py-3 px-2 bg-gradient-to-br from-slate-900 to-slate-950 hover:from-indigo-950/80 hover:to-violet-950/80 text-slate-200 hover:text-red-300 border border-slate-800 hover:border-red-500/50 rounded-xl text-xs font-mono font-bold transition-all flex flex-col items-center justify-center gap-1 shadow-md hover:shadow-[0_0_15px_rgba(139,92,246,0.25)]">
+                <span class="text-red-400 font-orbitron text-sm tracking-wide">+2H</span>
+                <span class="text-[10px] text-slate-400 font-sans">Trial Pass</span>
+              </button>
+              <button onclick="quickGenerate('1 Day')" class="btn-action-glow py-3 px-2 bg-gradient-to-br from-slate-900 to-slate-950 hover:from-indigo-950/80 hover:to-violet-950/80 text-slate-200 hover:text-red-300 border border-slate-800 hover:border-red-500/50 rounded-xl text-xs font-mono font-bold transition-all flex flex-col items-center justify-center gap-1 shadow-md hover:shadow-[0_0_15px_rgba(139,92,246,0.25)]">
+                <span class="text-red-400 font-orbitron text-sm tracking-wide">+1D</span>
+                <span class="text-[10px] text-slate-400 font-sans">24h Timer</span>
+              </button>
+              <button onclick="quickGenerate('7 Days')" class="btn-action-glow py-3 px-2 bg-gradient-to-br from-slate-900 to-slate-950 hover:from-indigo-950/80 hover:to-violet-950/80 text-slate-200 hover:text-red-300 border border-slate-800 hover:border-red-500/50 rounded-xl text-xs font-mono font-bold transition-all flex flex-col items-center justify-center gap-1 shadow-md hover:shadow-[0_0_15px_rgba(139,92,246,0.25)]">
+                <span class="text-red-400 font-orbitron text-sm tracking-wide">+7D</span>
+                <span class="text-[10px] text-slate-400 font-sans">1 Week</span>
+              </button>
+              <button onclick="quickGenerate('30 Days')" class="btn-action-glow py-3 px-2 bg-gradient-to-br from-slate-900 to-slate-950 hover:from-indigo-950/80 hover:to-violet-950/80 text-slate-200 hover:text-red-300 border border-slate-800 hover:border-red-500/50 rounded-xl text-xs font-mono font-bold transition-all flex flex-col items-center justify-center gap-1 shadow-md hover:shadow-[0_0_15px_rgba(139,92,246,0.25)]">
+                <span class="text-red-400 font-orbitron text-sm tracking-wide">+30D</span>
+                <span class="text-[10px] text-slate-400 font-sans">1 Month</span>
+              </button>
+              <button id="quick-btn-lifetime" onclick="quickGenerate('Lifetime')" class="btn-action-glow py-3 px-2 bg-gradient-to-br from-slate-900 to-slate-950 hover:from-yellow-950 hover:to-amber-950 text-slate-200 hover:text-yellow-300 border border-slate-800 hover:border-yellow-500/50 rounded-xl text-xs font-mono font-bold transition-all flex flex-col items-center justify-center gap-1 shadow-md hover:shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+                <span class="text-yellow-400 font-orbitron text-sm tracking-wide">♾️ LIFE</span>
+                <span class="text-[10px] text-slate-400 font-sans">Permanent</span>
+              </button>
+            </div>
           </div>
-          <p id="motd-preview" class="text-xs text-slate-300 font-mono bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/80">
-            System active. All protection modules online.
-          </p>
+
+          <div class="cyber-card p-6 rounded-2xl">
+            <h3 class="font-orbitron font-bold text-sm text-purple-400 uppercase tracking-wider mb-2">
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg> Server Announcement (MOTD)</span>
+            </h3>
+            <p id="motd-preview" class="text-xs text-slate-300 font-mono bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              Loading current server message...
+            </p>
+          </div>
         </div>
 
-      </div>
+      </section>
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 2: GENERATE NEW KEYS -->
-      <!-- ======================================================================= -->
-      <div id="view-create-key" class="hidden space-y-6">
-        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-5">
-          <div class="border-b border-slate-800 pb-3">
-            <h3 class="text-sm font-bold font-orbitron text-red-400 tracking-wider">GENERATE NEW ACCESS KEYS</h3>
-            <p class="text-[11px] text-slate-400 font-mono mt-0.5">Issue cryptographic keys for client access.</p>
+      <!-- =================================================================== -->
+      <!-- VIEW 2: CREATE KEYS -->
+      <!-- =================================================================== -->
+      <section id="view-create-key" class="hidden space-y-6">
+        <div class="cyber-card p-6 sm:p-8 rounded-2xl max-w-3xl">
+          <div class="border-b border-slate-800 pb-4 mb-6">
+            <h3 class="font-orbitron text-lg font-bold text-red-400">GENERATE ACCESS KEYS</h3>
+            <p class="text-xs text-slate-400 mt-1">Create single or bulk keys with strict hardware lock and expiry timers.</p>
           </div>
 
-          <div class="space-y-4">
-            <!-- Key Name Input -->
+          <form id="form-create-key" onsubmit="handleCreateKey(event)" class="space-y-5">
+            
+            <!-- Key Name / Random -->
             <div>
-              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">License Key Code</label>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">License Key String</label>
               <div class="flex gap-2">
-                <input type="text" id="gen-key-input" placeholder="ZEROX-XXXX-XXXX" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono tracking-wider focus:outline-none focus:border-red-500">
-                <button type="button" onclick="fillRandomKey()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-xl border border-slate-700 transition-all">Random</button>
+                <input type="text" id="gen-key-input" placeholder="Enter license key string or click Randomize..." class="flex-1 bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+                <button type="button" onclick="fillRandomKey()" class="btn-action-glow px-5 py-3 bg-gradient-to-r from-red-950 to-rose-950 hover:from-red-900 hover:to-rose-900 text-red-300 text-xs font-mono font-bold rounded-xl border border-red-500/40 shadow-[0_0_12px_rgba(6,182,212,0.2)] transition-all flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                  <span>Randomize</span>
+                </button>
               </div>
             </div>
 
             <!-- Duration Selection -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Key Duration / Tier</label>
-                <select id="gen-duration-select" onchange="updateDurationPreview()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-                  <option value="24">1 Day Pass (24 Hours)</option>
-                  <option value="72">3 Days Pass (72 Hours)</option>
-                  <option value="168">7 Days Access (1 Week)</option>
-                  <option value="720">30 Days Access (1 Month)</option>
-                  <option id="opt-duration-lifetime" value="lifetime">Lifetime Access (Permanent)</option>
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Plan Duration (Countdown Timer)</label>
+                <select id="gen-duration-select" onchange="updateDurationPreview()" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+                  <option value="2h">2 Hours Pass (Trial Key)</option>
+                  <option value="6h">6 Hours Pass</option>
+                  <option value="12h">12 Hours Pass</option>
+                  <option value="1d" selected>1 Day Pass (Exact 24 Hours Countdown)</option>
+                  <option value="2d">2 Days Pass (48 Hours)</option>
+                  <option value="3d">3 Days Pass (72 Hours)</option>
+                  <option value="7d">7 Days Pass (168 Hours)</option>
+                  <option value="15d">15 Days Pass</option>
+                  <option value="30d">30 Days Pass</option>
+                  <option value="60d">60 Days Pass</option>
+                  <option id="opt-duration-lifetime" value="Lifetime">Unlimited Lifetime Access</option>
                 </select>
               </div>
 
+              <!-- Hardware Device Lock Limit -->
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Device Limit</label>
-                <select id="gen-device-limit" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-                  <option value="1">1 Device (Strict Locked)</option>
-                  <option value="2">2 Devices</option>
-                  <option value="unlimited">Unlimited Devices</option>
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Device Lock (HWID)</label>
+                <select id="gen-device-limit" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+                  <option value="1">1 Device (Locked to First Login HWID)</option>
+                  <option value="2">2 Devices Maximum</option>
+                  <option value="unlimited">Unlimited Devices (No HWID Lock)</option>
                 </select>
               </div>
             </div>
 
-            <!-- Quick Duration Buttons -->
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="quickGenerate(24)" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 hover:border-red-500/50">1 Day</button>
-              <button type="button" onclick="quickGenerate(72)" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 hover:border-red-500/50">3 Days</button>
-              <button type="button" onclick="quickGenerate(168)" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 hover:border-red-500/50">7 Days</button>
-              <button type="button" onclick="quickGenerate(720)" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 hover:border-red-500/50">30 Days</button>
-              <button type="button" id="quick-btn-lifetime" onclick="quickGenerate('lifetime')" class="px-3 py-1.5 rounded-lg bg-yellow-950/40 border border-yellow-500/40 text-[11px] font-mono text-yellow-300 hover:bg-yellow-900/60">Lifetime</button>
+            <!-- Customer Tag / Notes -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Buyer Notes / Customer Tag (Optional)</label>
+              <input type="text" id="gen-notes-input" placeholder="Enter custom note here (e.g. Buyer Name / Note)..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
             </div>
 
-            <!-- Seller and Notes -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Seller / Vendor Tag</label>
-                <input type="text" id="gen-seller-input" placeholder="ZEROX PANEL" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Internal Note (Optional)</label>
-                <input type="text" id="gen-notes-input" placeholder="Client handle or reference" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-              </div>
+            <!-- Sold By / Distributor Tag (Anti-Leak Watermark) -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Sold By / Distributor Name (Anti-Leak Watermark)</label>
+              <input type="text" id="gen-seller-input" placeholder="Enter seller / brand name here..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+              <p class="text-[10px] text-slate-400 font-mono mt-1.5 flex items-center gap-1">
+                <span class="text-red-400">ℹ️</span> This distributor name will be permanently displayed inside the user's mobile app login to prevent key leaking.
+              </p>
             </div>
 
-            <!-- Target Expiry Display -->
-            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs font-mono text-slate-400 flex items-center justify-between">
-              <span>Calculated Expiry (Upon Activation):</span>
-              <span id="preview-calculated-expiry" class="text-emerald-400 font-bold">24 Hours from first client login</span>
+            <!-- Expiry Preview Box -->
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-700/80 flex items-center justify-between text-xs font-mono shadow-inner">
+              <span class="text-slate-400">Calculated Expiration:</span>
+              <span id="preview-calculated-expiry" class="text-emerald-400 font-semibold">Calculating...</span>
             </div>
 
             <!-- Submit Button -->
-            <button type="button" id="btn-submit-key" onclick="handleCreateKey()" class="w-full py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-orbitron font-bold text-xs tracking-wider rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.35)] transition-all">
-              GENERATE ACCESS KEY
+            <button type="submit" id="btn-submit-key" class="w-full py-3.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-slate-950 font-orbitron font-extrabold text-xs tracking-wider rounded-xl glow-cyan-btn transition-all shadow-[0_0_25px_rgba(139,92,246,0.35)]">
+              COMMIT &amp; GENERATE KEY
+            </button>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: MANAGE KEYS -->
+      <!-- =================================================================== -->
+      <section id="view-manage-keys" class="hidden space-y-4">
+        
+        <!-- Search & Filter Bar -->
+        <div class="cyber-card p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-800">
+          <div class="relative w-full sm:w-80">
+            <input type="text" id="search-key-input" oninput="filterKeysTable()" placeholder="Search key name, seller or notes..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl pl-10 pr-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+            <svg class="w-4 h-4 text-red-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end flex-wrap">
+            <select id="filter-tier-select" onchange="filterKeysTable()" class="bg-slate-950/80 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-red-500 font-mono">
+              <option value="all">All Plans</option>
+              <option value="Lifetime">Lifetime</option>
+              <option value="30">30 Days</option>
+              <option value="15">15 Days</option>
+              <option value="7">7 Days</option>
+              <option value="3">3 Days</option>
+              <option value="1">1 Day</option>
+            </select>
+
+            <!-- OWNER ONLY: Bulk Delete Keys Buttons -->
+            <div id="owner-keys-bulk-actions" class="items-center gap-2 hidden">
+              <button onclick="actionDeleteExpiredKeys()" class="btn-action-glow px-3 py-2 bg-gradient-to-r from-amber-950/80 to-red-950/80 hover:from-amber-700 hover:to-red-700 text-amber-200 hover:text-white border border-amber-500/40 text-xs font-mono font-bold rounded-xl shadow-[0_0_10px_rgba(245,158,11,0.2)] transition-all flex items-center gap-1.5" title="Delete all expired keys at once">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Delete Expired Keys</span>
+              </button>
+              <button onclick="actionDeleteAllKeys()" class="btn-action-glow px-3 py-2 bg-gradient-to-r from-red-950 to-rose-950 hover:from-red-600 hover:to-rose-600 text-red-200 hover:text-white border border-red-500/40 text-xs font-mono font-bold rounded-xl shadow-[0_0_12px_rgba(239,68,68,0.25)] transition-all flex items-center gap-1.5" title="Permanently delete all keys from registry">
+                <svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>Delete All Keys</span>
+              </button>
+            </div>
+
+            <button onclick="refreshData()" class="btn-action-glow p-2.5 bg-slate-900 border border-slate-700 hover:border-violet-400 rounded-xl text-red-400 text-xs transition-all hover:bg-red-950/60/40 shadow-sm" title="Refresh Table">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 3: MANAGE ALL KEYS -->
-      <!-- ======================================================================= -->
-      <div id="view-manage-keys" class="hidden space-y-6">
-        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div>
-              <h3 class="text-sm font-bold font-orbitron text-red-400 tracking-wider">ALL LICENSE KEYS</h3>
-              <p class="text-[11px] text-slate-400 font-mono">Real-time status, devices &amp; controls</p>
-            </div>
-            
-            <!-- Bulk actions for owner -->
-            <div id="owner-keys-bulk-actions" class="flex items-center gap-2">
-              <button onclick="actionDeleteExpiredKeys()" class="px-3 py-1.5 bg-amber-950/60 hover:bg-amber-900/80 border border-amber-500/40 text-amber-300 text-xs font-mono rounded-lg transition-all">
-                Purge Expired
-              </button>
-              <button onclick="actionDeleteAllKeys()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/80 border border-red-500/40 text-red-300 text-xs font-mono rounded-lg transition-all">
-                Delete All
-              </button>
-            </div>
-          </div>
-
-          <!-- Search and Filter Bar -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" id="search-key-input" oninput="filterKeysTable()" placeholder="Search key, seller, or notes..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-            <select id="filter-tier-select" onchange="filterKeysTable()" class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-red-500">
-              <option value="all">All Tiers</option>
-              <option value="active">Active Keys</option>
-              <option value="unused">Unused / Ready</option>
-              <option value="expired">Expired Keys</option>
-              <option value="lifetime">Lifetime</option>
-            </select>
-          </div>
-
-          <!-- Keys Table Container -->
-          <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <!-- Keys Table Container -->
+        <div class="cyber-card rounded-2xl overflow-hidden border border-slate-700/60 shadow-2xl">
+          <div class="overflow-x-auto">
             <table class="w-full text-left text-xs font-mono">
-              <thead class="bg-slate-950/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead class="bg-slate-950/90 text-slate-400 border-b border-slate-800 uppercase text-[11px] tracking-wider font-semibold">
                 <tr>
-                  <th class="p-3.5">License Key</th>
-                  <th class="p-3.5">Status / Expiry</th>
-                  <th class="p-3.5">Devices</th>
-                  <th class="p-3.5">Seller</th>
-                  <th class="p-3.5">Notes</th>
-                  <th class="p-3.5 text-right">Actions</th>
+                  <th class="py-4 px-5">🔑 License Key &amp; Info</th>
+                  <th class="py-4 px-4">💎 Plan / Tier</th>
+                  <th class="py-4 px-4">⏳ Time Remaining</th>
+                  <th class="py-4 px-4">📱 Connected Devices</th>
+                  <th class="py-4 px-4">⚡ Status</th>
+                  <th class="py-4 px-5 text-right">⚙️ Actions</th>
                 </tr>
               </thead>
-              <tbody id="keys-table-rows" class="divide-y divide-slate-800/60 bg-slate-900/40">
-                <!-- Injected via JavaScript -->
+              <tbody id="keys-table-rows" class="divide-y divide-slate-800/50">
+                <tr>
+                  <td colspan="6" class="p-8 text-center text-slate-500">
+                    <div class="flex items-center justify-center gap-3">
+                      <svg class="w-5 h-5 text-red-400 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m0 14v1m8-8h-1M5 12H4m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"></path></svg>
+                      <span>Synchronizing license registry...</span>
+                    </div>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </div>
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 4: REGISTER RESELLER -->
-      <!-- ======================================================================= -->
-      <div id="view-add-reseller" class="hidden space-y-6">
-        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-5">
-          <div class="border-b border-slate-800 pb-3">
-            <h3 class="text-sm font-bold font-orbitron text-purple-400 tracking-wider">REGISTER NEW RESELLER</h3>
-            <p class="text-[11px] text-slate-400 font-mono mt-0.5">Create reseller accounts with custom key creation credits.</p>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: ADD RESELLER (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-add-reseller" class="hidden space-y-6">
+        <div class="cyber-card p-6 sm:p-8 rounded-2xl max-w-2xl">
+          <div class="border-b border-slate-800 pb-4 mb-6">
+            <h3 class="font-orbitron text-lg font-bold text-yellow-400">ADD AUTHORIZED RESELLER</h3>
+            <p class="text-xs text-slate-400 mt-1">Authorize a new reseller key and assign key generation credits.</p>
           </div>
 
-          <div class="space-y-4">
+          <form id="form-add-reseller" onsubmit="handleAddReseller(event)" class="space-y-5">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Reseller Master Key</label>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Reseller Access Key / Login ID</label>
               <div class="flex gap-2">
-                <input type="text" id="reseller-key-input" placeholder="RESELLER-XXXX-XXXX" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 font-mono tracking-wider focus:outline-none focus:border-purple-500">
-                <button type="button" onclick="fillRandomResellerKey()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-xl border border-slate-700 transition-all">Random</button>
+                <input type="text" id="reseller-key-input" placeholder="Enter reseller account key..." class="flex-1 bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono transition-all">
+                <button type="button" onclick="fillRandomResellerKey()" class="btn-action-glow px-5 py-3 bg-gradient-to-r from-yellow-950 to-amber-950 hover:from-yellow-900 hover:to-amber-900 text-yellow-300 text-xs font-mono font-bold rounded-xl border border-yellow-500/40 shadow-[0_0_12px_rgba(234,179,8,0.2)] transition-all flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                  <span>Auto Key</span>
+                </button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Initial Credits (Keys)</label>
-                <input type="number" id="reseller-credits-input" value="50" min="1" max="10000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-purple-500">
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Assigned Key Credits</label>
+                <input type="number" id="reseller-credits-input" value="50" min="1" max="9999" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-100 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono transition-all">
+                <p class="text-[10px] text-slate-400 font-mono mt-1.5">Kitni keys ye reseller generate kar sakega.</p>
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Account Validity</label>
-                <select id="reseller-validity-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-purple-500">
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Reseller Validity</label>
+                <select id="reseller-validity-select" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono transition-all">
                   <option value="30">30 Days</option>
                   <option value="60">60 Days</option>
                   <option value="90">90 Days</option>
-                  <option value="lifetime">Lifetime Access</option>
+                  <option value="Lifetime" selected>Permanent / Lifetime</option>
                 </select>
               </div>
             </div>
 
-            <button type="button" id="btn-submit-reseller" onclick="handleAddReseller()" class="w-full py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-orbitron font-bold text-xs tracking-wider rounded-xl shadow-[0_0_20px_rgba(168,85,247,0.35)] transition-all">
-              CREATE RESELLER ACCOUNT
+            <button type="submit" id="btn-submit-reseller" class="w-full py-3.5 bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-600 hover:from-yellow-400 hover:to-amber-500 text-slate-950 font-orbitron font-extrabold text-xs tracking-wider rounded-xl transition-all shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+              REGISTER RESELLER
             </button>
-          </div>
+          </form>
         </div>
-      </div>
+      </section>
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 5: MANAGE RESELLERS -->
-      <!-- ======================================================================= -->
-      <div id="view-manage-resellers" class="hidden space-y-6">
-        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div class="flex items-center gap-2.5">
-              <h3 class="text-sm font-bold font-orbitron text-purple-400 tracking-wider">RESELLER NETWORK</h3>
-              <span id="reseller-count-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-500/40">0 VENDORS</span>
+      <!-- =================================================================== -->
+      <!-- VIEW 5: MANAGE RESELLERS (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-manage-resellers" class="hidden space-y-4">
+        <div class="cyber-card rounded-2xl overflow-hidden border border-slate-700/60 shadow-2xl">
+          <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/60">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse"></span>
+              <h3 class="font-orbitron text-sm font-bold text-yellow-400 tracking-wider">ACTIVE RESELLERS REGISTRY</h3>
+              <span id="reseller-count-pill" class="ml-2 text-xs bg-yellow-950/80 border border-yellow-500/40 text-yellow-300 font-mono px-3 py-1 rounded-full font-bold shadow-[0_0_10px_rgba(234,179,8,0.2)]">0 Resellers</span>
             </div>
 
-            <div id="owner-resellers-bulk-actions" class="flex items-center gap-2">
-              <button onclick="actionDeleteExpiredResellers()" class="px-3 py-1.5 bg-amber-950/60 hover:bg-amber-900/80 border border-amber-500/40 text-amber-300 text-xs font-mono rounded-lg transition-all">
-                Purge Expired
+            <!-- OWNER ONLY: Bulk Delete Resellers Buttons -->
+            <div id="owner-resellers-bulk-actions" class="items-center gap-2 hidden">
+              <button onclick="actionDeleteExpiredResellers()" class="btn-action-glow px-3 py-2 bg-gradient-to-r from-amber-950/80 to-red-950/80 hover:from-amber-700 hover:to-red-700 text-amber-200 hover:text-white border border-amber-500/40 text-xs font-mono font-bold rounded-xl shadow-[0_0_10px_rgba(245,158,11,0.2)] transition-all flex items-center gap-1.5" title="Delete expired resellers">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Delete Expired Resellers</span>
               </button>
-              <button onclick="actionDeleteAllResellers()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/80 border border-red-500/40 text-red-300 text-xs font-mono rounded-lg transition-all">
-                Delete All
+              <button onclick="actionDeleteAllResellers()" class="btn-action-glow px-3 py-2 bg-gradient-to-r from-red-950 to-rose-950 hover:from-red-600 hover:to-rose-600 text-red-200 hover:text-white border border-red-500/40 text-xs font-mono font-bold rounded-xl shadow-[0_0_12px_rgba(239,68,68,0.25)] transition-all flex items-center gap-1.5" title="Delete all resellers">
+                <svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>Delete All Resellers</span>
               </button>
             </div>
           </div>
-
-          <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <div class="overflow-x-auto">
             <table class="w-full text-left text-xs font-mono">
-              <thead class="bg-slate-950/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead class="bg-slate-950/90 text-slate-400 border-b border-slate-800 uppercase text-[11px] tracking-wider font-semibold">
                 <tr>
-                  <th class="p-3.5">Reseller Key</th>
-                  <th class="p-3.5">Credits Left</th>
-                  <th class="p-3.5">Expiry</th>
-                  <th class="p-3.5">Total Generated</th>
-                  <th class="p-3.5 text-right">Actions</th>
+                  <th class="py-4 px-5">👑 Reseller Key</th>
+                  <th class="py-4 px-4">💳 Remaining Credits</th>
+                  <th class="py-4 px-4">⏳ Validity</th>
+                  <th class="py-4 px-4">⚡ Status</th>
+                  <th class="py-4 px-5 text-right">⚙️ Actions</th>
                 </tr>
               </thead>
-              <tbody id="resellers-table-rows" class="divide-y divide-slate-800/60 bg-slate-900/40">
-                <!-- Injected via JavaScript -->
+              <tbody id="resellers-table-rows" class="divide-y divide-slate-800/50">
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-slate-500">
+                    No resellers registered yet. Click "Add Reseller" to create one.
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- ======================================================================= -->
-      <!-- VIEW 6: SERVER & APP CONFIG (OWNER ONLY - DEDICATED TAB) -->
-      <!-- ======================================================================= -->
-      <div id="view-server-settings" class="hidden space-y-6">
-        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl cyber-card space-y-5">
-          <div class="border-b border-slate-800 pb-3">
-            <h3 class="text-sm font-bold font-orbitron text-red-400 tracking-wider">SERVER &amp; CLIENT CONFIGURATION</h3>
-            <p class="text-[11px] text-slate-400 font-mono mt-0.5">Control live APK updates, online byte offsets, and authentication rules.</p>
+      <!-- =================================================================== -->
+      <!-- VIEW 6: SERVER & APP CONFIG (OWNER ONLY) -->
+      <!-- =================================================================== -->
+<!-- =================================================================== -->
+      <!-- VIEW: SERVER & MOBILE APP CONFIG (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-server-settings" class="hidden space-y-6">
+        <div class="cyber-card p-6 sm:p-8 rounded-2xl max-w-3xl space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h3 class="font-orbitron text-lg font-bold text-red-400">SERVER &amp; MOBILE CHEAT ENGINE CONTROL</h3>
+            <p class="text-xs text-slate-400 mt-1">Real-time Cloudflare master switches: control app maintenance, version enforcement, and individual cheat modules.</p>
           </div>
 
-          <form onsubmit="handleSaveSettings(event)" class="space-y-4">
-            <!-- Server Status & Maintenance -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form id="form-server-settings" onsubmit="handleSaveSettings(event)" class="space-y-5">
+            
+            <!-- Global Server Status -->
+            <div class="flex items-center justify-between p-4 bg-slate-950 rounded-xl border border-slate-800">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Server Operational Status</label>
-                <select id="setting-server-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono">
-                  <option value="online">ONLINE / NORMAL</option>
-                  <option value="maintenance">MAINTENANCE MODE (LOCK CLIENTS)</option>
-                </select>
+                <p class="text-xs font-bold text-slate-200">Cheat Server Status</p>
+                <p class="text-[11px] text-slate-500">Toggle whether application allows VIP logins or is under maintenance.</p>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Maintenance Reason Message</label>
-                <input type="text" id="setting-maint-msg" placeholder="Server under maintenance. We will be back shortly..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono">
+              <select id="setting-server-status" class="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-xs text-slate-200 font-mono focus:border-red-500">
+                <option value="online">ONLINE (Normal Operation)</option>
+                <option value="maintenance">MAINTENANCE (Block Login &amp; Floating)</option>
+              </select>
+            </div>
+
+            <!-- Maintenance Alert Message -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Maintenance Message (Shown when server is under maintenance)</label>
+              <textarea id="setting-maint-msg" rows="2" placeholder="Enter maintenance message (e.g. Panel under maintenance! Join Telegram for updates)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-red-500 font-mono"></textarea>
+            </div>
+
+            <!-- Cheat Feature Switches Grid -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider">Remote Cheat Modules Control (Instant Kill-Switches)</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="setAllSwitches(false)" class="px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-300 text-[10px] font-mono font-bold transition-all shadow-sm">
+                    KILL ALL (OFF)
+                  </button>
+                  <button type="button" onclick="setAllSwitches(true)" class="px-2.5 py-1 rounded bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 text-[10px] font-mono font-bold transition-all shadow-sm">
+                    ENABLE ALL (ON)
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                
+                <!-- Floating Mod Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-slate-200">Floating Menu Mod</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Master floating overlay</p>
+                  </div>
+                  <select id="setting-enable-floating" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- AIM CHEST LITE Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-cyan-300">AIM CHEST LITE</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Aimbot Switch 1</p>
+                  </div>
+                  <select id="setting-enable-aim-chest-lite" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-cyan-300">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- AIM CHEST BRUTAL Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-purple-300">AIM CHEST BRUTAL</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Aimbot Switch 2</p>
+                  </div>
+                  <select id="setting-enable-aim-chest-brutal" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-purple-300">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- AIMBOT BODY Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-emerald-300">AIMBOT BODY</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Aimbot Switch 3</p>
+                  </div>
+                  <select id="setting-enable-aimbot-body" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-emerald-300">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- Chams Master Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-slate-200">Chams Master Switch</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Enable/Disable both Chams</p>
+                  </div>
+                  <select id="setting-enable-chams" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- Color Chams Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-slate-200">Color Chams</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Location 1 Switch</p>
+                  </div>
+                  <select id="setting-enable-chams-pink" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-pink-400">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <!-- 3D Chams Switch -->
+                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-slate-200">3D Chams</p>
+                    <p class="text-[10px] text-slate-500 font-mono">Location 2 Switch</p>
+                  </div>
+                  <select id="setting-enable-chams-3d" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-indigo-400">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
               </div>
             </div>
 
@@ -525,7 +723,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Required App Version</label>
-                <input type="text" id="setting-version-input" value="1.0" placeholder="e.g. 1.0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono">
+                <input type="text" id="setting-version-input" value="1.0" placeholder="e.g. 6.0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Download / Update Link</label>
@@ -539,174 +737,71 @@
               <input type="text" id="setting-outdated-msg" placeholder="App version outdated! Please update to ZEROX PANEL to continue." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 font-mono">
             </div>
 
-            <!-- GET FREE KEY SHORTENER & ANTI-BYPASS SECURITY -->
-            <div class="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-2xl space-y-3">
-              <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
-                <label class="block text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
-                  <span>GET FREE KEY (24H) SHORTENER &amp; ANTI-BYPASS SHIELD</span>
-                </label>
-                <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">ANTI-BOT LOCKED</span>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">App "GET KEY" Button Shortener URL (VPLink Link)</label>
-                <input type="text" id="setting-get-key-url" placeholder="Enter shortener URL (e.g. https://vplink.in/xxxx)..." class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-emerald-300 font-mono">
-                <p class="text-[10px] text-slate-400 mt-1">This is the shortener URL opened in Chrome when users tap <strong class="text-emerald-400">GET KEY (FREE 24H)</strong> in the app.</p>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Anti-Bypass Passphrase Secret</label>
-                  <input type="text" id="setting-free-key-secret" oninput="updateEarnlinksPreview()" value="ZEROX_FREE_PASS_2026" placeholder="e.g. ZEROX_FREE_PASS_2026" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-emerald-300 font-mono">
-                  <p class="text-[9px] text-slate-500 mt-0.5">Secret pass appended to Earnlinks target URL: <code class="text-emerald-400">?pass=...</code></p>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">IP Cooldown Window (Hours)</label>
-                  <input type="number" id="setting-free-key-cooldown" value="24" min="1" max="168" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-emerald-300 font-mono">
-                  <p class="text-[9px] text-slate-500 mt-0.5">Blocks bot key-farming: 1 key per IP per X hours (Default: 24h).</p>
-                </div>
-              </div>
-
-              <div class="p-3 bg-black/60 rounded-xl border border-slate-800 text-[10px] text-slate-400 space-y-1">
-                <div class="text-slate-300 font-bold">🔗 Earnlinks Final Destination URL (Copy this exact link into Earnlinks):</div>
-                <div class="font-mono text-red-400 select-all break-all" id="preview-earnlinks-dest">https://zerox-auth.hrrusher808.workers.dev/get_free_key?pass=ZEROX_FREE_PASS_2026</div>
-                <div class="text-[9px] text-emerald-400/90">✓ Anti-Bypass Guard: Anyone opening this link directly without the secret pass or before shortener is configured will be blocked!</div>
-              </div>
-            </div>
-
-            <!-- Cheat Feature Switches -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">Floating Menu</p>
-                  <p class="text-[10px] text-slate-500 font-mono">Overlay service</p>
-                </div>
-                <select id="setting-enable-floating" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">Aim Drag</p>
-                  <p class="text-[10px] text-slate-500 font-mono">Neck offset patch</p>
-                </div>
-                <select id="setting-enable-neck" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">Aimbot Hips</p>
-                  <p class="text-[10px] text-slate-500 font-mono">Body offset patch</p>
-                </div>
-                <select id="setting-enable-body" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">Chams Master</p>
-                  <p class="text-[10px] text-slate-500 font-mono">Both chams toggle</p>
-                </div>
-                <select id="setting-enable-chams" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-red-300">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">Color Chams</p>
-                  <p class="text-[10px] text-slate-500 font-mono">Pink chams rules</p>
-                </div>
-                <select id="setting-enable-chams-pink" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-pink-400">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-
-              <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold text-slate-200">3D Chams</p>
-                  <p class="text-[10px] text-slate-500 font-mono">3D player chams</p>
-                </div>
-                <select id="setting-enable-chams-3d" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-indigo-400">
-                  <option value="true">ENABLED</option>
-                  <option value="false">DISABLED</option>
-                </select>
-              </div>
-            </div>
-
             <!-- DYNAMIC ONLINE CODE MANAGER -->
             <div class="p-4 bg-slate-950/90 rounded-2xl border border-red-500/30 space-y-4">
               <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span class="text-xs font-bold text-red-400 uppercase tracking-widest font-orbitron">● Dynamic Online Code Manager</span>
-                <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-500/40">v1.0 LIVE</span>
+                <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-red-950/60 text-red-300 border border-red-500/40">v1.0 LIVE</span>
               </div>
 
-              <!-- Aim Drag Offsets JSON -->
-              <div class="bg-slate-950/70 p-4 rounded-xl border border-amber-500/30">
-                <div class="flex items-center justify-between mb-2">
-                  <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    AIM DRAG OFFSETS
-                  </label>
-                  <div>
-                    <button type="button" onclick="formatNeckOffsetsJson()" class="btn-action-glow px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-red-300 font-mono text-xs border border-slate-700 transition-all shadow-sm">
-                      Format JSON
-                    </button>
-                  </div>
-                </div>
-                <textarea id="setting-neck-offsets" rows="3" placeholder="Enter Aim Drag Offsets Here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-amber-200 placeholder-slate-600 focus:outline-none focus:border-amber-500 font-mono"></textarea>
-              </div>
-
-              <!-- Color Chams Rules -->
+              <!-- AIM CHEST LITE OFFSETS -->
               <div>
-                <label class="block text-xs font-semibold text-pink-400 uppercase tracking-wider mb-2">
+                <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">
+                  AIM CHEST LITE OFFSETS
+                </label>
+                <textarea id="setting-aim-chest-lite-offsets" rows="3" placeholder="ENTER HERE AIM CHEST LITE OFFSETS" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-cyan-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"></textarea>
+              </div>
+
+              <!-- AIM CHEST BRUTAL OFFSETS -->
+              <div>
+                <label class="block text-xs font-bold text-purple-400 uppercase tracking-wider mb-2">
+                  AIM CHEST BRUTAL OFFSETS
+                </label>
+                <textarea id="setting-aim-chest-brutal-offsets" rows="3" placeholder="ENTER HERE AIM CHEST BRUTAL OFFSETS" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-purple-200 placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono"></textarea>
+              </div>
+
+              <!-- AIMBOT BODY OFFSETS -->
+              <div>
+                <label class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                  AIMBOT BODY OFFSETS
+                </label>
+                <textarea id="setting-aimbot-body-offsets" rows="3" placeholder="ENTER HERE BODY OFFSET" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-emerald-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-mono"></textarea>
+              </div>
+
+              <!-- COLOR CHAMS RULES -->
+              <div>
+                <label class="block text-xs font-bold text-pink-400 uppercase tracking-wider mb-2">
                   COLOR CHAMS RULES
                 </label>
-                <textarea id="setting-chams-pink-rules" rows="3" placeholder="Enter Color Chams Rules Here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-pink-200 placeholder-slate-600 focus:outline-none focus:border-pink-500 font-mono"></textarea>
+                <textarea id="setting-chams-pink-rules" rows="3" placeholder="ENTER HERE COLOR CHAMS RULES" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-pink-200 placeholder-slate-600 focus:outline-none focus:border-pink-500 font-mono"></textarea>
               </div>
 
-              <!-- 3D Chams Rules -->
+              <!-- 3D CHAMS RULES -->
               <div>
-                <label class="block text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-2">
+                <label class="block text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">
                   3D CHAMS RULES
                 </label>
-                <textarea id="setting-chams-3d-rules" rows="3" placeholder="Enter 3D Chams Rules Here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-indigo-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"></textarea>
-              </div>
-
-              <!-- Aimbot Hips Offsets JSON -->
-              <div>
-                <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">
-                  AIMBOT HIPS OFFSETS
-                </label>
-                <textarea id="setting-body-offsets" rows="3" placeholder="Enter Aimbot Hips Offsets Here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-emerald-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-mono"></textarea>
+                <textarea id="setting-chams-3d-rules" rows="3" placeholder="ENTER HERE 3D CHAMS RULES" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-indigo-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"></textarea>
               </div>
             </div>
 
-            <button type="submit" id="btn-save-settings" class="w-full py-3.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white font-orbitron font-extrabold text-xs tracking-wider rounded-xl transition-all shadow-[0_0_25px_rgba(229,9,20,0.4)]">
+            <button type="submit" id="btn-save-settings" class="w-full py-3.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-slate-950 font-orbitron font-extrabold text-xs tracking-wider rounded-xl glow-cyan-btn transition-all shadow-[0_0_25px_rgba(139,92,246,0.35)]">
               SAVE SERVER &amp; CHEAT CONFIGURATION
             </button>
 
           </form>
         </div>
-      </div>
+      </section>
 
     </div>
 
   </main>
-<!-- KEY CREATED POPUP MODAL (TELEGRAM COPY READY) -->
+
+  <!-- ========================================================================= -->
+  <!-- KEY CREATED POPUP MODAL (TELEGRAM COPY READY) -->
   <!-- ========================================================================= -->
   <div id="modal-key-success" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-all duration-300">
-    <div class="relative w-full max-w-md bg-slate-900 border border-red-500/40 rounded-2xl p-6 shadow-[0_0_50px_rgba(229,9,20,0.3)] cyber-card">
+    <div class="relative w-full max-w-md bg-slate-900 border border-red-500/40 rounded-2xl p-6 shadow-[0_0_50px_rgba(139,92,246,0.25)] cyber-card">
       
       <!-- Top Glowing Line -->
       <div class="absolute -top-[1px] left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
@@ -714,7 +809,7 @@
       <!-- Modal Header -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-800">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-cyan-950 border border-red-500/40 flex items-center justify-center text-red-400 shadow-[0_0_15px_rgba(229,9,20,0.3)]">
+          <div class="w-8 h-8 rounded-lg bg-red-950/60 border border-red-500/40 flex items-center justify-center text-red-400 shadow-[0_0_15px_rgba(139,92,246,0.25)]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
             </svg>
@@ -731,7 +826,7 @@
       <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs space-y-3 relative select-text">
         <div class="text-[12px] font-bold text-red-400 tracking-wider flex items-center justify-between" id="preview-header-title">
           <span>ZEROX PANEL VIP KEY</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-red-300 border border-red-500/40 font-mono">TG FORMAT</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-red-950/60 text-red-300 border border-red-500/40 font-mono">TG FORMAT</span>
         </div>
         
         <!-- Key Monospace Box with Quick Copy -->
@@ -740,7 +835,7 @@
             <span class="text-slate-400 text-[10px] block mb-0.5 font-sans uppercase font-semibold">LICENSE KEY -</span>
             <code id="preview-key" class="text-red-300 font-bold tracking-widest font-mono text-xs select-all">ZEROX-XXXX-XXXX</code>
           </div>
-          <button type="button" id="btn-copy-raw-key" onclick="copyRawKeyOnly()" class="px-3 py-1.5 text-[10px] rounded-lg bg-cyan-950 hover:bg-cyan-900 text-red-300 border border-red-500/40 font-mono font-bold transition-all shadow-[0_0_10px_rgba(229,9,20,0.2)]">
+          <button type="button" id="btn-copy-raw-key" onclick="copyRawKeyOnly()" class="px-3 py-1.5 text-[10px] rounded-lg bg-red-950/60 hover:bg-cyan-900 text-red-300 border border-red-500/40 font-mono font-bold transition-all shadow-[0_0_10px_rgba(139,92,246,0.2)]">
             Copy Key
           </button>
         </div>
@@ -758,7 +853,7 @@
 
           <div class="text-slate-300 flex items-center justify-between">
             <span class="text-slate-400">SELLER NAME -</span>
-            <span id="preview-seller" class="text-yellow-300 font-semibold font-mono">ZEROX PANEL</span>
+            <span id="preview-seller" class="text-yellow-300 font-semibold font-mono">ZEROX PANEL OFFICIAL</span>
           </div>
 
           <div class="text-slate-300 flex items-center justify-between">
@@ -774,7 +869,7 @@
 
       <!-- Action Buttons -->
       <div class="mt-5 flex items-center gap-2.5">
-        <button type="button" id="btn-copy-details" onclick="copyFullKeyDetails()" class="flex-1 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-orbitron font-bold text-xs rounded-xl shadow-[0_0_20px_rgba(229,9,20,0.35)] transition-all flex items-center justify-center gap-2">
+        <button type="button" id="btn-copy-details" onclick="copyFullKeyDetails()" class="flex-1 py-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-slate-950 font-orbitron font-bold text-xs rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
           </svg>
@@ -878,6 +973,24 @@
       }
     }
 
+    function setAllSwitches(enableState) {
+      const val = enableState ? 'true' : 'false';
+      const switchIds = [
+        'setting-enable-floating',
+        'setting-enable-aim-chest-lite',
+        'setting-enable-aim-chest-brutal',
+        'setting-enable-aimbot-body',
+        'setting-enable-chams',
+        'setting-enable-chams-pink',
+        'setting-enable-chams-3d'
+      ];
+      switchIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+      showToast(enableState ? 'All switches set to ENABLED (Click Save to apply)' : 'All switches set to DISABLED (Click Save to apply)', enableState ? 'info' : 'error');
+    }
+
     function formatNeckOffsetsJson() {
       const elem = document.getElementById('setting-neck-offsets');
       if (!elem || !elem.value.trim()) return;
@@ -933,22 +1046,56 @@
         if (document.getElementById('setting-free-key-cooldown') && s.freeKeyCooldownHours !== undefined) document.getElementById('setting-free-key-cooldown').value = s.freeKeyCooldownHours;
 
         if (document.getElementById('setting-enable-floating') && s.enableFloating !== undefined) document.getElementById('setting-enable-floating').value = s.enableFloating ? 'true' : 'false';
-        if (document.getElementById('setting-enable-neck') && s.enableNeck !== undefined) document.getElementById('setting-enable-neck').value = s.enableNeck ? 'true' : 'false';
-        if (document.getElementById('setting-enable-body') && s.enableBody !== undefined) document.getElementById('setting-enable-body').value = s.enableBody ? 'true' : 'false';
+        
+        const isChestLite = s.enableAimChestLite !== undefined ? s.enableAimChestLite : (s.enableNeck !== undefined ? s.enableNeck : true);
+        if (document.getElementById('setting-enable-aim-chest-lite')) document.getElementById('setting-enable-aim-chest-lite').value = isChestLite ? 'true' : 'false';
+
+        const isChestBrutal = s.enableAimChestBrutal !== undefined ? s.enableAimChestBrutal : true;
+        if (document.getElementById('setting-enable-aim-chest-brutal')) document.getElementById('setting-enable-aim-chest-brutal').value = isChestBrutal ? 'true' : 'false';
+
+        const isBody = s.enableAimbotBody !== undefined ? s.enableAimbotBody : (s.enableBody !== undefined ? s.enableBody : true);
+        if (document.getElementById('setting-enable-aimbot-body')) document.getElementById('setting-enable-aimbot-body').value = isBody ? 'true' : 'false';
+
         if (document.getElementById('setting-enable-chams') && s.enableChams !== undefined) document.getElementById('setting-enable-chams').value = s.enableChams ? 'true' : 'false';
         if (document.getElementById('setting-enable-chams-pink') && s.enableChamsPink !== undefined) document.getElementById('setting-enable-chams-pink').value = s.enableChamsPink ? 'true' : 'false';
         if (document.getElementById('setting-enable-chams-3d') && s.enableChams3d !== undefined) document.getElementById('setting-enable-chams-3d').value = s.enableChams3d ? 'true' : 'false';
 
-        if (document.getElementById('setting-neck-offsets')) {
-          let val = s.neckOffsets || '';
+        // 1. AIM CHEST LITE OFFSETS
+        if (document.getElementById('setting-aim-chest-lite-offsets')) {
+          let val = s.aimChestLiteOffsets || '';
           if (val) {
             try {
               const parsed = typeof val === 'string' ? JSON.parse(val) : val;
               val = JSON.stringify(parsed, null, 2);
             } catch(e) {}
           }
-          document.getElementById('setting-neck-offsets').value = val;
+          document.getElementById('setting-aim-chest-lite-offsets').value = val;
         }
+
+        // 2. AIM CHEST BRUTAL OFFSETS
+        if (document.getElementById('setting-aim-chest-brutal-offsets')) {
+          let val = s.aimChestBrutalOffsets || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-aim-chest-brutal-offsets').value = val;
+        }
+
+        // 3. AIMBOT BODY OFFSETS
+        if (document.getElementById('setting-aimbot-body-offsets')) {
+          let val = s.aimbotBodyOffsets || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-aimbot-body-offsets').value = val;
+        }
+
         if (document.getElementById('setting-chams-pink-rules')) {
           let val = s.chamsPinkRules || '';
           if (!val && s.chamsPinkSearch && s.chamsPinkReplace) {
@@ -959,10 +1106,14 @@
           document.getElementById('setting-chams-pink-rules').value = val;
         }
         if (document.getElementById('setting-chams-3d-rules')) {
-          document.getElementById('setting-chams-3d-rules').value = s.chams3dRules || '';
-        }
-        if (document.getElementById('setting-body-offsets')) {
-          document.getElementById('setting-body-offsets').value = s.bodyOffsets || '';
+          let val = s.chams3dRules || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-chams-3d-rules').value = val;
         }
       }
     }
@@ -986,7 +1137,7 @@
           alert("⚠️ SESSION TERMINATED!\n\nYour Admin / Reseller Key has been deleted or revoked from the database. Logging out immediately.");
           sessionStorage.clear();
           localStorage.removeItem(CONFIG.storageKey);
-          localStorage.removeItem("zerox_admin_session");
+          localStorage.removeItem("ZEROX_OP_KEY_SESSION");
           window.location.href = "index.html?terminated=1";
           return;
         }
@@ -996,7 +1147,7 @@
           alert("⚠️ ACCESS REVOKED!\n\n" + (data.message || "Your access has been revoked."));
           sessionStorage.clear();
           localStorage.removeItem(CONFIG.storageKey);
-          localStorage.removeItem("zerox_admin_session");
+          localStorage.removeItem("ZEROX_OP_KEY_SESSION");
           window.location.href = "index.html?terminated=1";
           return;
         }
@@ -1096,7 +1247,7 @@
             ${count} Connected (Unlimited)
           </span>`;
         } else {
-          deviceBadge = `<span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-950/90 to-blue-950/90 border border-red-500/50 text-red-300 font-extrabold text-xs inline-flex items-center gap-2 shadow-[0_0_15px_rgba(229,9,20,0.3)]">
+          deviceBadge = `<span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-950/90 to-blue-950/90 border border-red-500/50 text-red-300 font-extrabold text-xs inline-flex items-center gap-2 shadow-[0_0_15px_rgba(139,92,246,0.25)]">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             ${count} / ${limitDisplay} Connected
           </span>`;
@@ -1181,7 +1332,7 @@
         tr.innerHTML = `
           <td class="py-4 px-5">
             <div class="flex items-center gap-2 mb-1">
-              <div class="px-3 py-1.5 rounded-xl bg-cyan-950/70 border border-red-500/40 text-red-300 font-bold font-mono text-xs tracking-wider flex items-center gap-2 group cursor-pointer hover:border-cyan-400 transition-all shadow-[0_0_12px_rgba(229,9,20,0.18)]" onclick="navigator.clipboard.writeText('${keyName}'); alert('Key copied to clipboard: ${keyName}');" title="Click to copy key">
+              <div class="px-3 py-1.5 rounded-xl bg-red-950/60/70 border border-red-500/40 text-red-300 font-bold font-mono text-xs tracking-wider flex items-center gap-2 group cursor-pointer hover:border-violet-400 transition-all shadow-[0_0_12px_rgba(139,92,246,0.2)]" onclick="navigator.clipboard.writeText('${keyName}'); alert('Key copied to clipboard: ${keyName}');" title="Click to copy key">
                 <span>${keyName}</span>
                 <svg class="w-3.5 h-3.5 text-red-400/70 group-hover:text-cyan-200 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
               </div>
@@ -1217,7 +1368,7 @@
                 <svg class="w-3.5 h-3.5 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                 <span>Reset HWID</span>
               </button>
-              <button onclick="actionAddDays('${keyName}')" class="btn-action-glow inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-900/80 to-blue-900/80 hover:from-red-600 hover:to-red-700 text-cyan-200 hover:text-slate-950 border border-red-500/40 text-xs font-bold font-mono shadow-[0_0_10px_rgba(229,9,20,0.2)] hover:shadow-[0_0_18px_rgba(229,9,20,0.5)] transition-all" title="Add Days / Extend Expiry">
+              <button onclick="actionAddDays('${keyName}')" class="btn-action-glow inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-900/80 to-violet-900/80 hover:from-indigo-600 hover:to-violet-600 text-indigo-200 hover:text-white border border-red-500/40 text-xs font-bold font-mono shadow-[0_0_10px_rgba(139,92,246,0.2)] hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] transition-all" title="Add Days / Extend Expiry">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                 <span>+Days</span>
               </button>
@@ -1254,7 +1405,7 @@
             <span class="px-3 py-1.5 rounded-xl bg-yellow-950/70 border border-yellow-500/40 text-yellow-300 font-bold font-mono text-xs tracking-wider inline-block shadow-[0_0_10px_rgba(234,179,8,0.15)]">${rKey}</span>
           </td>
           <td class="py-4 px-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-950/80 border border-red-500/40 text-red-300 font-bold font-mono text-xs shadow-[0_0_10px_rgba(229,9,20,0.15)]">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-950/80 border border-red-500/40 text-red-300 font-bold font-mono text-xs shadow-[0_0_10px_rgba(139,92,246,0.2)]">
               ${rData.credits ?? 'Unlimited'} Credits
             </span>
           </td>
@@ -1369,7 +1520,7 @@
       }
       if (keyElem) keyElem.innerText = data.key || "";
       if (validityElem) validityElem.innerText = data.validity || "Permanent / Lifetime";
-      if (sellerElem) sellerElem.innerText = data.seller || "ZEROX PANEL";
+      if (sellerElem) sellerElem.innerText = data.seller || "ZEROX PANEL OFFICIAL";
       if (tgElem) tgElem.innerText = data.officialTg || "@darkauramodz";
 
       if (creditsRow && creditsElem) {
@@ -1466,7 +1617,7 @@
 
       const success = await saveNewKey(keyName, tier, durationVal, "1", "Quick generated key", "");
       if (success) {
-        const sellerName = session.role === 'owner' ? 'ZEROX PANEL' : session.key;
+        const sellerName = session.role === 'owner' ? 'ZEROX PANEL OFFICIAL' : session.key;
         const validityStr = calculateExpiryTargetDate(durationVal);
         showKeyCreatedModal({
           modalTitle: "KEY CREATED SUCCESSFULLY",
@@ -1516,7 +1667,7 @@
       submitBtn.innerText = "COMMIT & GENERATE KEY";
 
       if (success) {
-        const sellerName = seller || (session.role === 'owner' ? 'ZEROX PANEL' : session.key);
+        const sellerName = seller || (session.role === 'owner' ? 'ZEROX PANEL OFFICIAL' : session.key);
         const validityStr = calculateExpiryTargetDate(durationVal);
 
         showKeyCreatedModal({
@@ -1555,7 +1706,7 @@
             expires: isLifetime ? "Never" : "Not Activated",
             deviceLimit: deviceLimit,
             notes: notes,
-            seller: seller || (session.role === 'owner' ? 'ZEROX PANEL' : session.key)
+            seller: seller || (session.role === 'owner' ? 'ZEROX PANEL OFFICIAL' : session.key)
           })
         });
 
@@ -1769,7 +1920,7 @@
             key: rKey,
             credits: `${credits} Keys`,
             validity: validityStr,
-            seller: session.role === 'owner' ? 'ZEROX PANEL' : session.key,
+            seller: session.role === 'owner' ? 'ZEROX PANEL OFFICIAL' : session.key,
             officialTg: "@darkauramodz"
           });
 
@@ -1838,16 +1989,18 @@
       const freeKeyCooldown = document.getElementById('setting-free-key-cooldown') ? parseInt(document.getElementById('setting-free-key-cooldown').value) || 24 : 24;
 
       const enableFloating = document.getElementById('setting-enable-floating') ? document.getElementById('setting-enable-floating').value === 'true' : true;
-      const enableNeck = document.getElementById('setting-enable-neck') ? document.getElementById('setting-enable-neck').value === 'true' : true;
-      const enableBody = document.getElementById('setting-enable-body') ? document.getElementById('setting-enable-body').value === 'true' : true;
+      const enableAimChestLite = document.getElementById('setting-enable-aim-chest-lite') ? document.getElementById('setting-enable-aim-chest-lite').value === 'true' : true;
+      const enableAimChestBrutal = document.getElementById('setting-enable-aim-chest-brutal') ? document.getElementById('setting-enable-aim-chest-brutal').value === 'true' : true;
+      const enableAimbotBody = document.getElementById('setting-enable-aimbot-body') ? document.getElementById('setting-enable-aimbot-body').value === 'true' : true;
       const enableChams = document.getElementById('setting-enable-chams') ? document.getElementById('setting-enable-chams').value === 'true' : true;
       const enableChamsPink = document.getElementById('setting-enable-chams-pink') ? document.getElementById('setting-enable-chams-pink').value === 'true' : true;
       const enableChams3d = document.getElementById('setting-enable-chams-3d') ? document.getElementById('setting-enable-chams-3d').value === 'true' : true;
 
-      const neckOffsets = document.getElementById('setting-neck-offsets') ? document.getElementById('setting-neck-offsets').value.trim() : '';
+      const aimChestLiteOffsets = document.getElementById('setting-aim-chest-lite-offsets') ? document.getElementById('setting-aim-chest-lite-offsets').value.trim() : '';
+      const aimChestBrutalOffsets = document.getElementById('setting-aim-chest-brutal-offsets') ? document.getElementById('setting-aim-chest-brutal-offsets').value.trim() : '';
+      const aimbotBodyOffsets = document.getElementById('setting-aimbot-body-offsets') ? document.getElementById('setting-aimbot-body-offsets').value.trim() : '';
       const chamsPinkRules = document.getElementById('setting-chams-pink-rules') ? document.getElementById('setting-chams-pink-rules').value.trim() : '';
       const chams3dRules = document.getElementById('setting-chams-3d-rules') ? document.getElementById('setting-chams-3d-rules').value.trim() : '';
-      const bodyOffsets = document.getElementById('setting-body-offsets') ? document.getElementById('setting-body-offsets').value.trim() : '';
 
       const btn = document.getElementById('btn-save-settings');
 
@@ -1871,15 +2024,21 @@
               freeKeyCooldownHours: freeKeyCooldown,
               outdatedMsg: outdatedMsg,
               enableFloating: enableFloating,
-              enableNeck: enableNeck,
-              enableBody: enableBody,
+              enableNeck: enableAimChestLite,
+              enableBody: enableAimbotBody,
+              enableAimChestLite: enableAimChestLite,
+              enableAimChestBrutal: enableAimChestBrutal,
+              enableAimbotBody: enableAimbotBody,
               enableChams: enableChams,
               enableChamsPink: enableChamsPink,
               enableChams3d: enableChams3d,
-              neckOffsets: neckOffsets,
+              neckOffsets: aimChestLiteOffsets,
+              bodyOffsets: aimbotBodyOffsets,
+              aimChestLiteOffsets: aimChestLiteOffsets,
+              aimChestBrutalOffsets: aimChestBrutalOffsets,
+              aimbotBodyOffsets: aimbotBodyOffsets,
               chamsPinkRules: chamsPinkRules,
-              chams3dRules: chams3dRules,
-              bodyOffsets: bodyOffsets
+              chams3dRules: chams3dRules
             }
           })
         });
@@ -1889,7 +2048,7 @@
         alert("Error saving settings: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = "SAVE SERVER CONFIGURATION";
+        btn.innerText = "SAVE SERVER & CHEAT CONFIGURATION";
         refreshData();
       }
     }
@@ -1919,7 +2078,7 @@
       renderKeysTable(filtered);
     }
 
-    
+    // Video Sound Controller removed
 
     // Live 1-second countdown ticker for active keys in database table
     setInterval(() => {
