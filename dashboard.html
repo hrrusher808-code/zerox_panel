@@ -1091,15 +1091,8 @@
       renderKeysTable(filtered);
     }
 
-    // Video Sound Controller removed else {
-        vid.muted = true;
-        soundText.innerText = "SOUND: OFF";
-        soundText.className = "text-slate-200";
-        iconOff.classList.remove('hidden');
-        iconOn.classList.add('hidden');
-        btn.classList.remove('border-emerald-500/60', 'bg-emerald-950/40');
-      }
-    }
+    // Video Sound Controller (Removed)
+    function toggleVideoSound() {}
 
     function handleLogout() {
       localStorage.removeItem(CONFIG.storageKey);
