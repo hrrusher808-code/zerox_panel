@@ -127,6 +127,12 @@
           <span>Generate New Keys</span>
         </button>
 
+        <button onclick="switchTab('bulk-keys')" id="tab-btn-bulk-keys" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-900/60 transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>Bulk Key Generator</span>
+          <span class="ml-auto bg-red-950/80 border border-red-500/30 text-[9px] px-1.5 py-0.5 rounded font-mono text-red-300">BULK</span>
+        </button>
+
         <button onclick="switchTab('manage-keys')" id="tab-btn-manage-keys" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-900/60 transition-all">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
           <span>Manage All Keys</span>
@@ -405,6 +411,99 @@
             </button>
 
           </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2B: BULK KEY GENERATOR (OWNER & RESELLER) -->
+      <!-- =================================================================== -->
+      <section id="view-bulk-keys" class="hidden space-y-6">
+        <div class="cyber-card p-6 sm:p-8 rounded-2xl max-w-3xl">
+          <div class="border-b border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-orbitron text-lg font-bold text-red-400">BULK ACCESS KEY GENERATOR</h3>
+              <p class="text-xs text-slate-400 mt-1">Generate 1 to 1000 random <code class="text-red-300 font-mono">ZEROX-XXXX-XXXX</code> keys in one click.</p>
+            </div>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/40 text-red-300 font-bold self-start sm:self-center">MIN: 1 &bull; MAX: 1000</span>
+          </div>
+
+          <form id="form-bulk-keys" onsubmit="handleBulkCreateKeys(event)" class="space-y-5">
+
+            <!-- Bulk Key Count -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Enter Here Bulk Key Number (1 - 1000)</label>
+              <input type="number" id="bulk-count-input" min="1" max="1000" value="10" required placeholder="Enter here bulk key number (1 - 1000)..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+              <p class="text-[10px] text-slate-400 font-mono mt-1.5">Format: <code class="text-red-300">ZEROX-XXXX-XXXX</code> &bull; Minimum 1 key, Maximum 1000 keys per batch.</p>
+            </div>
+
+            <!-- Duration & Device Limit (No Lifetime in Bulk) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Plan Duration (Countdown Timer)</label>
+                <select id="bulk-duration-select" onchange="updateBulkDurationPreview()" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+                  <option value="2h">2 Hours Pass (Trial Key)</option>
+                  <option value="6h">6 Hours Pass</option>
+                  <option value="12h">12 Hours Pass</option>
+                  <option value="1d" selected>1 Day Pass (Exact 24 Hours Countdown)</option>
+                  <option value="2d">2 Days Pass (48 Hours)</option>
+                  <option value="3d">3 Days Pass (72 Hours)</option>
+                  <option value="7d">7 Days Pass (168 Hours)</option>
+                  <option value="15d">15 Days Pass</option>
+                  <option value="30d">30 Days Pass</option>
+                  <option value="60d">60 Days Pass</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Device Lock (HWID)</label>
+                <select id="bulk-device-limit" class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+                  <option value="1">1 Device (Locked to First Login HWID)</option>
+                  <option value="2">2 Devices Maximum</option>
+                  <option value="unlimited">Unlimited Devices (No HWID Lock)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Buyer Notes -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Batch Notes / Tag (Optional)</label>
+              <input type="text" id="bulk-notes-input" placeholder="Enter custom note for this batch (e.g. Stock Batch #1)..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+            </div>
+
+            <!-- Sold By / Distributor Tag -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Sold By / Distributor Name (Anti-Leak Watermark)</label>
+              <input type="text" id="bulk-seller-input" placeholder="Enter seller / brand name here..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-400 font-mono transition-all">
+            </div>
+
+            <!-- Expiry Preview Box -->
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-700/80 flex items-center justify-between text-xs font-mono shadow-inner">
+              <span class="text-slate-400">Calculated Expiration:</span>
+              <span id="bulk-preview-calculated-expiry" class="text-emerald-400 font-semibold">Calculating...</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="btn-submit-bulk-keys" class="w-full py-3.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white font-orbitron font-extrabold text-xs tracking-wider rounded-xl glow-cyan-btn transition-all shadow-[0_0_25px_rgba(229,9,20,0.4)]">
+              GENERATE BULK KEYS
+            </button>
+
+          </form>
+
+          <!-- Generated Keys Output (Line by Line + Copy All) -->
+          <div id="bulk-result-card" class="hidden mt-6 pt-6 border-t border-slate-800 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h4 class="font-orbitron text-xs font-bold text-emerald-400 uppercase tracking-wider">Generated Keys (Line By Line)</h4>
+                <span id="bulk-generated-count-pill" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-bold">0 KEYS</span>
+              </div>
+              <button type="button" id="btn-copy-all-bulk" onclick="copyAllBulkKeys()" class="btn-action-glow px-4 py-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-orbitron font-bold text-xs rounded-xl shadow-[0_0_15px_rgba(229,9,20,0.35)] transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span id="btn-copy-all-bulk-text">COPY ALL KEYS</span>
+              </button>
+            </div>
+            <textarea id="bulk-output-textarea" readonly rows="10" class="w-full bg-slate-950 border border-red-500/40 rounded-xl p-4 text-xs text-red-300 font-mono leading-relaxed focus:outline-none select-all"></textarea>
+          </div>
         </div>
       </section>
 
@@ -927,6 +1026,7 @@
 
       applyRoleUI();
       updateDurationPreview();
+      updateBulkDurationPreview();
       refreshData();
 
       // Active Security Guard: Immediately logout if key is deleted from database
@@ -995,7 +1095,7 @@
     // TAB SWITCHER
     // =========================================================================
     function switchTab(tabId) {
-      const views = ['overview', 'create-key', 'manage-keys', 'add-reseller', 'manage-resellers', 'server-settings'];
+      const views = ['overview', 'create-key', 'bulk-keys', 'manage-keys', 'add-reseller', 'manage-resellers', 'server-settings'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         const btn = document.getElementById(`tab-btn-${v}`);
@@ -1011,6 +1111,7 @@
       const titles = {
         'overview': 'Dashboard Overview',
         'create-key': 'Generate New Access Keys',
+        'bulk-keys': 'Bulk Key Generator (1 - 1000)',
         'manage-keys': 'Manage All License Keys',
         'add-reseller': 'Register New Reseller',
         'manage-resellers': 'Manage Reseller Network',
@@ -1674,6 +1775,117 @@
       } catch (err) {
         alert("Worker offline: " + err.message);
         return false;
+      }
+    }
+
+    // =========================================================================
+    // BULK KEY GENERATOR (OWNER & RESELLER, 1 - 1000, NO LIFETIME)
+    // =========================================================================
+    function updateBulkDurationPreview() {
+      const selEl = document.getElementById('bulk-duration-select');
+      const preview = document.getElementById('bulk-preview-calculated-expiry');
+      if (!selEl || !preview) return;
+      const hours = parseDurationHours(selEl.value);
+      const text = hours >= 24 ? `${Math.round(hours / 24)} Day(s) (${hours}h)` : `${hours} Hours`;
+      preview.innerHTML = `<span class="text-amber-400 font-bold">Unused (Exact ${text} Countdown)</span> &bull; <span class="text-slate-400 text-[11px]">Timer starts on first device login</span>`;
+      preview.className = "text-emerald-400 font-mono";
+    }
+
+    async function handleBulkCreateKeys(e) {
+      e.preventDefault();
+      const countInput = document.getElementById('bulk-count-input');
+      const durationVal = document.getElementById('bulk-duration-select').value;
+      const deviceLimit = document.getElementById('bulk-device-limit').value;
+      const notes = document.getElementById('bulk-notes-input').value.trim();
+      const seller = document.getElementById('bulk-seller-input').value.trim();
+      const submitBtn = document.getElementById('btn-submit-bulk-keys');
+
+      const count = parseInt(countInput.value, 10);
+      if (isNaN(count) || count < 1 || count > 1000) {
+        alert("Please enter a valid bulk key number between 1 and 1000!");
+        return;
+      }
+
+      if (durationVal === "Lifetime") {
+        alert("Lifetime keys are not allowed in Bulk Key Generator.");
+        return;
+      }
+
+      const durHours = parseDurationHours(durationVal);
+      const tier = durHours >= 24 ? `${Math.round(durHours / 24)}-Day Pass` : `${durHours}-Hour Pass`;
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = `GENERATING ${count} KEYS...`;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_bulk`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            adminKey: session.key,
+            count: count,
+            tier: tier,
+            durationVal: durationVal,
+            durationHours: durHours,
+            deviceLimit: deviceLimit,
+            notes: notes,
+            seller: seller || (session.role === 'owner' ? 'ZEROX PANEL OFFICIAL' : session.key)
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.keys)) {
+          alert("Error: " + (data.message || "Failed to generate bulk keys"));
+          return;
+        }
+
+        const outArea = document.getElementById('bulk-output-textarea');
+        const resultCard = document.getElementById('bulk-result-card');
+        const countPill = document.getElementById('bulk-generated-count-pill');
+        const copyTextEl = document.getElementById('btn-copy-all-bulk-text');
+
+        outArea.value = data.keys.join('\n');
+        countPill.innerText = `${data.keys.length} KEYS`;
+        if (copyTextEl) copyTextEl.innerText = "COPY ALL KEYS";
+        resultCard.classList.remove('hidden');
+
+        refreshData();
+      } catch (err) {
+        alert("Worker offline: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "GENERATE BULK KEYS";
+      }
+    }
+
+    async function copyAllBulkKeys() {
+      const outArea = document.getElementById('bulk-output-textarea');
+      if (!outArea || !outArea.value.trim()) {
+        alert("No generated keys to copy yet!");
+        return;
+      }
+
+      const text = outArea.value;
+      const total = text.split('\n').filter(Boolean).length;
+      const btnText = document.getElementById('btn-copy-all-bulk-text');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        if (btnText) {
+          btnText.innerText = `COPIED ALL ${total} KEYS! ✓`;
+          setTimeout(() => {
+            if (btnText) btnText.innerText = "COPY ALL KEYS";
+          }, 2200);
+        }
+      } catch (err) {
+        outArea.select();
+        document.execCommand('copy');
+        if (btnText) {
+          btnText.innerText = `COPIED ALL ${total} KEYS! ✓`;
+          setTimeout(() => {
+            if (btnText) btnText.innerText = "COPY ALL KEYS";
+          }, 2200);
+        }
       }
     }
 
